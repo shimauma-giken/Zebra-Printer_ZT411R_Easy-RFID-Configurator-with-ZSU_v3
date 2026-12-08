@@ -67,10 +67,10 @@ _color: white
    | RFID_RO1.zpl	| 印刷テスト用（RFID Read）	| 
    | RFID_RW1.ZPL	| 印刷テスト用（RFID Write）	| 
    | SET_CALB.ZPL	| 設定用（用紙キャリブレーション）	| 
-   | SET_DTBR.ZPL	| 設定用（感熱、黒マーク）	| 
-   | SET_DTGP.ZPL	| 設定用（感熱、ギャップ）	| 
-   | SET_TTBR.ZPL	| 設定用（熱転写、黒マーク）	| 
-   | SET_TTGP.ZPL	| 設定用（熱転写、ギャップ）	| 
+   | SET_DTBR.ZPL	| 設定用（感熱、黒マーク）★	| 
+   | SET_DTGP.ZPL	| 設定用（感熱、ギャップ）★	| 
+   | SET_TTBR.ZPL	| 設定用（熱転写、黒マーク）★	| 
+   | SET_TTGP.ZPL	| 設定用（熱転写、ギャップ）★	| 
 
 </br>
 
