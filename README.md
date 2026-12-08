@@ -67,10 +67,10 @@ _color: white
    | RFID_RO1.zpl	| 印刷テスト用（RFID Read）	| 
    | RFID_RW1.ZPL	| 印刷テスト用（RFID Write）	| 
    | SET_CALB.ZPL	| 設定用（用紙キャリブレーション）	| 
-   | SET_DTBR.ZPL	| 設定用（感熱、黒マーク）★	| 
-   | SET_DTGP.ZPL	| 設定用（感熱、ギャップ）★	| 
-   | SET_TTBR.ZPL	| 設定用（熱転写、黒マーク）★	| 
-   | SET_TTGP.ZPL	| 設定用（熱転写、ギャップ）★	| 
+   | SET_DTBR.ZPL	| 設定用（感熱、黒マーク）	| 
+   | SET_DTGP.ZPL	| 設定用（感熱、ギャップ）	| 
+   | SET_TTBR.ZPL	| 設定用（熱転写、黒マーク）	| 
+   | SET_TTGP.ZPL	| 設定用（熱転写、ギャップ）	| 
 
 </br>
 
@@ -217,7 +217,7 @@ ZT421や詳細については下記リンクを参考にすること。
 ## 4. サプライの装填（ラベル）
 <hr>
 
-![bg right:40% 80%](https://docs.zebra.com/content/dam/techpubs/media/printers/industrial/zt411-421/g-options_cutter_side_view.svg/_jcr_content/renditions/original)
+![bg right:40% 80%](https://docs.zebra.com/content/dam/techpubs/media/printers/industrial/zt411-421/g-options_tear_side_view.svg/jcr:content/renditions/original)
 
 下記点に注意しながら、リボンを装填する。
 - ラベルは外巻きを推奨
@@ -334,6 +334,28 @@ ZT421や詳細については下記リンクを参考にすること。
 1. Zebra Setup Utilities for Windows（以降ZSU） を使用して適切な設定ファイルを送付する。
    ZSU > [プリンタツールを開く] > [設定] > [ファイルを送る] > "下記表のファイルを選択" > [送信]
 1. Void やエラーが発生しないことを確認する。
+
+  - コマンドで正常性を確認する方法
+    ```
+    ## 正常な場合 ##
+    ! U1 getvar "rfid.log.entries"
+    "<start>
+    Dec-08-2026 23:59:53,R,F2,T1,05,00000000,E28011700000020A2C6759AE
+                                    ^^^^^^^^
+    Dec-09-2026 00:00:15,R,F2,T1,05,00000000,E28011700000020A2C67132E
+    Dec-09-2026 00:02:21,R,F2,T1,05,00000000,E28011700000020A2C6713CE
+    <end>
+
+    ## VOIDが発生してる場合 ##
+    ! U1 getvar "rfid.log.entries"
+    "<start>
+    Dec-09-2026 00:14:20,W,F2,T1,00,02000400,123456789012345678901234
+    Dec-09-2026 00:14:21,W,F2,T1,00,02000400,123456789012345678901234
+    Dec-09-2026 00:14:23,W,F2,T1,00,02000400,123456789012345678901234
+    <end>
+    ```
+
+
 <br>
 
 
@@ -346,6 +368,8 @@ ZT421や詳細については下記リンクを参考にすること。
 | RFID_RW1.ZPL	| 印刷テスト用（RFID Write）	| 
 
 ※ テストファイルはZebra Designer 3 Pro/Developerで作成してもOK。
+
+
 
 
 
